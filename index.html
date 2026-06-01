@@ -1,67 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elias Schroder | Software & Media Portfolio</title>
     <meta
       name="description"
-      content="Personal portfolio showcasing GitHub projects."
+      content="Portfolio of software projects, media technology experiments, photography, and video work by Elias Schroder."
     />
-    <title>Portfolio | Developer Projects</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta property="og:title" content="Elias Schroder | Software & Media Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore software projects, creative tools, photography, and video portfolio work."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og/og-placeholder.jpg" />
   </head>
   <body>
-    <header class="hero">
-      <div class="container hero-content">
-        <p class="eyebrow">Personal Portfolio</p>
-        <h1>Your Name</h1>
-        <p class="subtitle">
-          Broadcast &amp; Media Technology Student / Developer
-        </p>
-        <div class="hero-links">
-          <a
-            class="btn btn-primary"
-            href="https://github.com/yourusername"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub Profile</a
-          >
-        </div>
-      </div>
-    </header>
-
-    <main class="container main-content">
-      <section aria-labelledby="featured-projects-heading">
-        <div class="section-heading">
-          <h2 id="featured-projects-heading">Featured Projects</h2>
-          <p>A quick look at highlighted builds and standout work.</p>
-        </div>
-
-        <div
-          class="projects-grid featured-grid"
-          id="featuredProjectsGrid"
-          aria-live="polite"
-        ></div>
-      </section>
-
-      <section aria-labelledby="projects-heading">
-        <div class="section-heading">
-          <h2 id="projects-heading">Projects</h2>
-          <p>Selected work across apps, web platforms, APIs, and tools.</p>
-        </div>
-
-        <div class="filter-bar" id="filterBar" aria-label="Project categories"></div>
-
-        <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-content">
-        <p>© <span id="year"></span> Your Name. Built for GitHub Pages.</p>
-      </div>
-    </footer>
-
-    <script src="script.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
