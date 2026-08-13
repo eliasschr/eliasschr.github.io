@@ -1,0 +1,16 @@
+---
+const {
+  label,
+  tone = "paper",
+  format = "landscape",
+} = Astro.props as {
+  label: string;
+  tone?: "paper" | "silver" | "ink" | "warm";
+  format?: "landscape" | "portrait" | "square" | "panorama";
+};
+---
+
+<div class:list={["creative-visual", `tone-${tone}`, `format-${format}`]} role="img" aria-label={label}>
+  <span></span>
+  <span></span>
+</div>

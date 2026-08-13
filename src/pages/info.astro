@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { site } from "@data/site";
+---
+
+<BaseLayout mode="creative" title="Info — Elias Schröder" description="Short profile and contact details for Elias Schröder.">
+  <section class="info-page section-shell page-entry">
+    <p class="eyebrow">Info</p>
+    <h1>{site.name}</h1>
+    <div class="info-grid">
+      <p>{site.about}</p>
+      <div>
+        <nav class="quiet-links" aria-label="Contact and social links">
+          <a href={`mailto:${site.email}`}>Email</a>
+          <a href={site.linkedin}>LinkedIn</a>
+          <a href={site.github}>GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import ProjectPreview from "./ProjectPreview.astro";
+import { featuredProjects } from "@data/projects";
+import { site } from "@data/site";
+---
+
+<section class="work-hero section-shell page-entry">
+  <div>
+    <p class="hero-name">{site.name}</p>
+    <h1>{site.workStatement}</h1>
+  </div>
+  <nav class="quiet-links" aria-label="Contact links">
+    <a href={site.linkedin}>LinkedIn</a>
+    <a href={site.github}>GitHub</a>
+    <a href={`mailto:${site.email}`}>E-Mail</a>
+    <a href={site.cv}>CV</a>
+  </nav>
+</section>
+
+<section class="section-shell selected-work" aria-labelledby="selected-work-title">
+  <div class="section-heading">
+    <p class="eyebrow">Selected Work</p>
+    <h2 id="selected-work-title">Recent Projects</h2>
+    <a class="section-heading__link" href="/projects/">Project Archive</a>
+  </div>
+  <div class="project-list">
+    {featuredProjects.map((project, index) => <ProjectPreview project={project} index={index} />)}
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import ProjectVisual from "./ProjectVisual.astro";
+import type { Project } from "@data/projects";
+
+const { project, index } = Astro.props as { project: Project; index: number };
+const tone = index % 3 === 0 ? "dark" : index % 3 === 1 ? "neutral" : "light";
+---
+
+<article class:list={["project-preview", index % 2 === 1 && "is-offset"]}>
+  <a href={`/work/${project.slug}/`} aria-label={`Open ${project.name} case study`}>
+    <div class="project-preview__media">
+      <ProjectVisual label={`${project.name} project preview`} tone={tone} image={project.heroImage} />
+    </div>
+    <div class="project-preview__text">
+      <p class="eyebrow">{project.name}</p>
+      <h3>{project.claim}</h3>
+      <p>{project.year}</p>
+    </div>
+  </a>
+</article>

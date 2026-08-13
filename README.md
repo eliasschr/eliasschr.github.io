@@ -1,76 +1,60 @@
-# Elias Schroder Portfolio (GitHub Pages)
+# Elias Schröder Portfolio
 
-Modern portfolio website for software projects, media technology work, photography, and video.
+Personal portfolio built with Astro, TypeScript, and modern CSS. The site is fully static and designed for GitHub Pages with optional custom-domain support.
 
-## Stack
-
-- Vite
-- React + TypeScript
-- Clean custom CSS (no heavy UI dependencies)
-
-## Setup
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+## Production Build
 
 ```bash
 npm run build
+npm run preview
 ```
 
-The production files are generated in `dist/`.
+The production site is generated in `dist/`.
 
-## Deploy to GitHub Pages
+## Content
 
-1. Build the project:
+Most editable content lives in:
 
-```bash
-npm run build
+- `src/data/site.ts`
+- `src/data/projects.ts`
+- `src/data/creative.ts`
+
+Images can be added under:
+
+- `public/images/work/`
+- `public/images/creative/`
+
+The current design uses neutral placeholder compositions until real imagery is added.
+
+## Custom Domain
+
+No existing `CNAME` file was present in this repository or its Git history during the cleanup. To enable a custom domain, create:
+
+```text
+public/CNAME
 ```
 
-2. Deploy the `dist/` folder to GitHub Pages using your preferred method:
-- GitHub Actions workflow
-- `gh-pages` branch deployment
-- Manual upload to Pages source branch
+Then put the bare domain inside, for example:
 
-3. Base path note:
-- In `vite.config.ts`, `base` uses `VITE_BASE_PATH`.
-- For user page repos like `username.github.io`, use `/`.
-- For project repos like `my-portfolio`, set `VITE_BASE_PATH=/my-portfolio/` during build.
-
-Example:
-
-```bash
-VITE_BASE_PATH=/my-portfolio/ npm run build
+```text
+example.com
 ```
 
-## Content Editing
+Astro copies `public/CNAME` into `dist/` during the build, so GitHub Pages receives the domain configuration automatically.
 
-Update content without touching layout components:
+## GitHub Pages Deployment
 
-- Project and fallback data: `src/data/projects.ts`
-- Site profile and contacts: `src/data/site.ts`
-- Photo gallery data: `src/data/photos.ts`
-- Video portfolio data: `src/data/videos.ts`
+The workflow in `.github/workflows/deploy.yml` builds the static Astro site and deploys `dist/` to GitHub Pages.
 
-## GitHub Repositories Source
+For a custom canonical URL, add a repository variable named `SITE_URL`, for example:
 
-- The site fetches public repositories from `https://api.github.com/users/<username>/repos`.
-- No token is required.
-- If API calls fail or are rate-limited, the UI automatically falls back to local project data.
-
-## Portfolio Assets
-
-Place your real assets here:
-
-- `public/portfolio/photos/`
-- `public/portfolio/thumbnails/`
-- `public/portfolio/videos/` (optional metadata/support files, not large binaries)
-- `public/og/og-placeholder.jpg` (replace with a real social preview image)
-
-Notes:
-- Keep large video files external (YouTube/Vimeo/hosted links) instead of committing them to the repo.
-- Replace placeholder file names in data files with your real paths.
+```text
+https://example.com
+```
