@@ -1,0 +1,19 @@
+---
+import ModeSwitch from "./ModeSwitch.astro";
+import { site } from "@data/site";
+
+const { active } = Astro.props as { active: "work" | "creative" };
+---
+
+<header class="site-header" data-site-header>
+  <a class="brand-link" href="/" aria-label={`${site.name} home`}>{site.shortName}</a>
+  <ModeSwitch active={active} />
+  <a class="header-info" href="/info/">Info</a>
+</header>
+
+<script>
+  const header = document.querySelector("[data-site-header]");
+  const updateHeader = () => header?.classList.toggle("is-compact", window.scrollY > 24);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+</script>

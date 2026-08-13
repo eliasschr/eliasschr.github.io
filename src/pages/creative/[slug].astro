@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import CreativeImage from "@components/CreativeImage.astro";
+import CreativeVisual from "@components/CreativeVisual.astro";
+import { creativeCategories } from "@data/creative";
+import type { CreativeCategory } from "@data/creative";
+
+export function getStaticPaths() {
+  return creativeCategories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props as { category: CreativeCategory };
+---
+
+<BaseLayout mode="creative" title={`${category.title} — Elias Schröder`} description={category.description}>
+  <article class="creative-book page-entry">
+    <header class="section-shell creative-book__header">
+      <p class="eyebrow">Creative</p>
+      <h1>{category.title}</h1>
+      <p>{category.description}</p>
+    </header>
+
+    <section class="creative-gallery" aria-label={`${category.title} gallery`}>
+      {category.entries.map((entry, index) => (
+        <figure class:list={["creative-frame", `span-${entry.format}`, index % 3 === 1 && "is-right"]} data-reveal>
+          {entry.image ? (
+            <CreativeImage
+              {...entry.image}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+            />
+          ) : (
+            <CreativeVisual label={entry.title} tone={entry.tone} format={entry.format} />
+          )}
+          {(entry.caption || entry.title) && (
+            <figcaption>
+              <span>{entry.title}</span>
+              {entry.caption && <small>{entry.caption}</small>}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </section>
+  </article>
+</BaseLayout>

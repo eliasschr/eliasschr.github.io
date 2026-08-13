@@ -1,0 +1,8 @@
+---
+const { active } = Astro.props as { active: "work" | "creative" };
+---
+
+<nav class="mode-switch" aria-label="Primary sections" data-active={active}>
+  <a href="/work/" class:list={[active === "work" && "is-active"]} aria-current={active === "work" ? "page" : undefined}>Work</a>
+  <a href="/creative/" class:list={[active === "creative" && "is-active"]} aria-current={active === "creative" ? "page" : undefined}>Creative</a>
+</nav>

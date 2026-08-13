@@ -1,0 +1,37 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import CreativeImage from "@components/CreativeImage.astro";
+import CreativeVisual from "@components/CreativeVisual.astro";
+import { creativeCategories } from "@data/creative";
+import { site } from "@data/site";
+---
+
+<BaseLayout mode="creative" title="Elias Schröder — Creative" description="Creative work by Elias Schröder.">
+  <section class="creative-hero section-shell page-entry">
+    <p class="eyebrow">Creative</p>
+    <h1>{site.creativeStatement}</h1>
+  </section>
+
+  <section class="section-shell creative-index" aria-label="Creative categories">
+    {creativeCategories.map((category, index) => (
+      <article class:list={["creative-tile", index % 2 === 1 && "is-shifted"]} data-reveal>
+        <a href={`/creative/${category.slug}/`}>
+          {category.coverImage ? (
+            <CreativeImage
+              {...category.coverImage}
+              class={index === 0 ? "is-panorama" : index === 1 ? "is-portrait" : "is-landscape"}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+            />
+          ) : (
+            <CreativeVisual label={`${category.title} cover`} tone={category.coverTone} format={index === 0 ? "panorama" : index === 1 ? "portrait" : "landscape"} />
+          )}
+          <div>
+            <h2>{category.title}</h2>
+            <p>{category.subtitle}</p>
+          </div>
+        </a>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

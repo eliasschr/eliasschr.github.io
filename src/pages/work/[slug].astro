@@ -1,0 +1,57 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ProjectMeta from "@components/ProjectMeta.astro";
+import ProjectVisual from "@components/ProjectVisual.astro";
+import { caseStudyProjects } from "@data/projects";
+import type { Project } from "@data/projects";
+
+export function getStaticPaths() {
+  return caseStudyProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props as { project: Project };
+---
+
+<BaseLayout mode="work" title={`${project.name} — Elias Schröder`} description={project.description}>
+  <article class="project-page page-entry">
+    <header class="project-hero section-shell">
+      <div>
+        <p class="eyebrow">{project.name.toUpperCase()}</p>
+        <h1>{project.claim}</h1>
+      </div>
+      <p class="project-year">{project.year}</p>
+    </header>
+
+    <section class="section-shell project-main-visual" data-reveal>
+      <ProjectVisual label={`${project.name} hero image`} tone="dark" image={project.heroImage} />
+    </section>
+
+    <section class="section-shell project-intro">
+      <p>{project.description}</p>
+      <div>
+        <ProjectMeta project={project} />
+        <nav class="quiet-links project-links" aria-label={`${project.name} links`}>
+          {project.websiteUrl && <a href={project.websiteUrl}>Website</a>}
+          {project.githubUrl && <a href={project.githubUrl}>GitHub</a>}
+          {project.appStoreUrl && <a href={project.appStoreUrl}>App Store</a>}
+        </nav>
+      </div>
+    </section>
+
+    <div class="case-sections">
+      {project.sections.map((section) => (
+        <section class="section-shell case-section" data-reveal>
+          <div>
+            <p class="eyebrow">{section.eyebrow}</p>
+            <h2>{section.title}</h2>
+            {section.text && <p>{section.text}</p>}
+          </div>
+          <ProjectVisual label={`${project.name}: ${section.title}`} tone={section.imageTone ?? "neutral"} image={section.image} />
+        </section>
+      ))}
+    </div>
+  </article>
+</BaseLayout>

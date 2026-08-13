@@ -1,0 +1,33 @@
+---
+import type { Project } from "@data/projects";
+const { project } = Astro.props as { project: Project };
+---
+
+<dl class="meta-grid">
+  <div>
+    <dt>Year</dt>
+    <dd>{project.year}</dd>
+  </div>
+  <div>
+    <dt>Status</dt>
+    <dd>{project.status}</dd>
+  </div>
+  {project.role && (
+    <div>
+      <dt>Role</dt>
+      <dd>{project.role}</dd>
+    </div>
+  )}
+  {project.platform && (
+    <div>
+      <dt>Platform</dt>
+      <dd>{project.platform}</dd>
+    </div>
+  )}
+  {project.technologies.length > 0 && (
+    <div>
+      <dt>Technologies</dt>
+      <dd>{project.technologies.join(", ")}</dd>
+    </div>
+  )}
+</dl>

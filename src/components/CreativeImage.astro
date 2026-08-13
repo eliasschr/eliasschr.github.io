@@ -1,0 +1,44 @@
+---
+import type { CreativeImage } from "@data/creative";
+
+type Props = CreativeImage & {
+  class?: string;
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high" | "low" | "auto";
+};
+
+const {
+  src,
+  optimizedBase,
+  width,
+  height,
+  alt,
+  sizes,
+  class: className,
+  loading = "lazy",
+  fetchpriority = "auto",
+} = Astro.props as Props;
+
+const candidateWidths = [720, 1080, 1440, 2048].filter((candidate) => candidate <= width);
+if (!candidateWidths.includes(width)) {
+  candidateWidths.push(width);
+}
+
+const srcset = [...new Set(candidateWidths)]
+  .sort((a, b) => a - b)
+  .map((candidate) => `${optimizedBase}-${candidate}.webp ${candidate}w`)
+  .join(", ");
+---
+
+<picture class:list={["creative-picture", className]}>
+  <source type="image/webp" srcset={srcset} sizes={sizes} />
+  <img
+    src={src}
+    width={width}
+    height={height}
+    alt={alt}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+  />
+</picture>

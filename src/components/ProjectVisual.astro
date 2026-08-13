@@ -1,0 +1,23 @@
+---
+const {
+  label,
+  tone = "dark",
+  image,
+} = Astro.props as {
+  label: string;
+  tone?: "dark" | "light" | "neutral";
+  image?: string;
+};
+---
+
+{
+  image ? (
+    <img class="project-image" src={image} alt={label} loading="lazy" decoding="async" />
+  ) : (
+    <div class:list={["project-placeholder", `tone-${tone}`]} aria-label={label} role="img">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  )
+}

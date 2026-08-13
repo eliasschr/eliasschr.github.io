@@ -1,0 +1,52 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { projects } from "@data/projects";
+---
+
+<BaseLayout
+  mode="work"
+  title="Projects — Elias Schröder"
+  description="Complete project archive of software, web, open-source, experimental, and other technical projects by Elias Schröder."
+>
+  <article class="projects-archive page-entry">
+    <header class="section-shell projects-archive__hero">
+      <p class="eyebrow">Work Archive</p>
+      <h1>Projects</h1>
+      <p>Software, web, open-source, experimental, and other technical projects.</p>
+    </header>
+
+    <section class="section-shell projects-index" aria-labelledby="projects-index-title">
+      <div class="projects-index__heading">
+        <h2 id="projects-index-title">All Projects</h2>
+        <p>{projects.length} entries</p>
+      </div>
+
+      <div class="projects-table" role="table" aria-label="Project archive">
+        <div class="projects-table__head" role="row">
+          <span role="columnheader">Project</span>
+          <span role="columnheader">Description</span>
+          <span role="columnheader">Year</span>
+          <span role="columnheader">Links</span>
+        </div>
+
+        <div class="projects-table__body">
+          {projects.map((project) => (
+            <article class="project-row" role="row">
+              <div class="project-row__name" role="cell">
+                {project.name}
+                {project.status && <span>{project.status}</span>}
+              </div>
+              <p class="project-row__description" role="cell">{project.description}</p>
+              <p class="project-row__year" role="cell">{project.year}</p>
+              <nav class="project-row__links" role="cell" aria-label={`${project.name} links`}>
+                {project.websiteUrl && <a href={project.websiteUrl}>Website ↗</a>}
+                {project.githubUrl && <a href={project.githubUrl}>GitHub ↗</a>}
+                {project.appStoreUrl && <a href={project.appStoreUrl}>App Store ↗</a>}
+              </nav>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
