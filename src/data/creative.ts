@@ -128,8 +128,13 @@ export const creativeCategories: CreativeCategory[] = [
   {
     slug: "portraits",
     title: "Portrait Photography",
+<<<<<<< Updated upstream
     subtitle: "Portrait Shootings",
     description: "Portrait Shootings, Drag Shootings, and Portrait Photography",
+=======
+    subtitle: "Portrait Shoots",
+    description: "Portrait shoots, drag shoots, and portrait photography.",
+>>>>>>> Stashed changes
     coverTone: "ink",
     coverImage: creativeImage(
       "portrait-paris.jpg",
@@ -152,7 +157,11 @@ export const creativeCategories: CreativeCategory[] = [
         tone: "ink",
       },
       {
+<<<<<<< Updated upstream
         title: "Portrait Shooting",
+=======
+        title: "Portrait Shoot",
+>>>>>>> Stashed changes
         image: creativeImage(
           "paar-nahaufnahme.jpg",
           2048,
@@ -164,7 +173,11 @@ export const creativeCategories: CreativeCategory[] = [
         tone: "paper",
       },
       {
+<<<<<<< Updated upstream
         title: "Drag Shooting",
+=======
+        title: "Drag Shoot",
+>>>>>>> Stashed changes
         image: creativeImage(
           "pool-portrait.jpg",
           2048,
