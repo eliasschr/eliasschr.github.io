@@ -4,8 +4,8 @@ export const site = {
   title: "Elias Schröder — Work & Creative",
   description:
     "Work and creative portfolio by Elias Schröder.",
-  url: "https://eliasschr.github.io",
-  email: "hello@eliasschr.github.io",
+  url: "https://eliasschr.de",
+  email: "elias@eliasschr.de",
   github: "https://github.com/eliasschr",
   linkedin: "https://www.linkedin.com/in/eliasschr",
   cv: "/cv.pdf",

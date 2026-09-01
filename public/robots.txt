@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eliasschr.github.io/sitemap-index.xml
+Sitemap: https://eliasschr.de/sitemap-index.xml

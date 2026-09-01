@@ -33,7 +33,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://eliasschr.github.io' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://eliasschr.de' }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
